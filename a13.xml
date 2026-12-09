@@ -1,39 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-  <remote  name="lineage-a13"
+  <remote  name="prakash"
+           fetch="https://github.com/Prakash29-arch" />
+
+  <remote  name="langsdorff"
+           fetch="https://github.com/clangsdorff" />
+
+  <remote  name="gitlab-tejas101k"
+           fetch="https://gitlab.com/tejas101k" />
+
+  <remote  name="lineage-s5e3830"
            fetch="https://github.com/LineageOS"
            revision="lineage-24.0" />
 
-  <remote  name="a13dev"
-           fetch="https://github.com/Samsung-Galaxy-A13-A135F-Development"
-           revision="lineage-24.0" />
-
   <!-- Device -->
-  <project name="android_device_samsung_a13" path="device/samsung/a13" remote="a13dev" />
-  <project name="android_device_samsung_a13-common" path="device/samsung/a13-common" remote="a13dev" />
+  <project name="android_device_samsung_s5e3830-common-mist" path="device/samsung/s5e3830-common" remote="prakash" clone-depth="1" />
+  <project name="android_device_samsung_a13-mist" path="device/samsung/a13" remote="prakash" clone-depth="1" />
 
   <!-- Vendor -->
-  <project name="proprietary_vendor_samsung_a13" path="vendor/samsung/a13" remote="a13dev" />
-  <project name="proprietary_vendor_samsung_a13-common" path="vendor/samsung/a13-common" remote="a13dev" />
+  <project name="proprietary_vendor_samsung_a13-mist" path="vendor/samsung/a13" remote="prakash" clone-depth="1" />
 
   <!-- Kernel -->
-  <project name="android_kernel_samsung_exynos850" path="kernel/samsung/exynos850" remote="a13dev" />
+  <project name="langsdorffkernel-a13" path="kernel/samsung/a13" remote="prakash" clone-depth="1" />
 
-  <!-- SLSI -->
-  <project name="android_device_samsung_slsi_sepolicy" path="device/samsung_slsi/sepolicy" remote="lineage-a13" />
-  <project name="android_hardware_samsung" path="hardware/samsung" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi_libbt" path="hardware/samsung_slsi/libbt" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi_nfc" path="hardware/samsung_slsi/nfc" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" remote="lineage-a13" />
+  <!-- Kernel toolchain, same clang as the kernel CI -->
+  <project name="clang-r450784d" path="prebuilts/clang/kernel/linux-x86/clang-r450784d" remote="gitlab-tejas101k" revision="master" clone-depth="1" />
 
-  <!-- SLSI-Linaro -->
-  <project name="android_hardware_samsung_slsi-linaro_config" path="hardware/samsung_slsi-linaro/config" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi-linaro_exynos" path="hardware/samsung_slsi-linaro/exynos" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi-linaro_exynos5" path="hardware/samsung_slsi-linaro/exynos5" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi-linaro_graphics" path="hardware/samsung_slsi-linaro/graphics" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi-linaro_interfaces" path="hardware/samsung_slsi-linaro/interfaces" remote="lineage-a13" />
-  <project name="android_hardware_samsung_slsi-linaro_openmax" path="hardware/samsung_slsi-linaro/openmax" remote="lineage-a13" />
+  <!-- Samsung -->
+  <project name="android_device_samsung_slsi_sepolicy" path="device/samsung_slsi/sepolicy" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung" path="hardware/samsung" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi-linaro_codec2" path="hardware/samsung_slsi-linaro/codec2" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi-linaro_exynos" path="hardware/samsung_slsi-linaro/exynos" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi-linaro_exynos5" path="hardware/samsung_slsi-linaro/exynos5" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi-linaro_graphics" path="hardware/samsung_slsi-linaro/graphics" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi-linaro_interfaces" path="hardware/samsung_slsi-linaro/interfaces" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi-linaro_openmax" path="hardware/samsung_slsi-linaro/openmax" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="lineage-s5e3830" />
+  <project name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" remote="lineage-s5e3830" />
+
+  <!-- IMS, not in the pixelos manifest -->
+  <project name="android_hardware_lineage_generic-ims" path="hardware/lineage/generic-ims" remote="lineage-s5e3830" />
+
+  <!-- Camera, aperture with the samsung modes -->
+  <remove-project name="LineageOS/android_packages_apps_Aperture" />
+  <project name="android_packages_apps_Aperture" path="packages/apps/Aperture" remote="langsdorff" revision="lineage-24.0" />
+
+  <!-- Unused AOSP kernel/qemu prebuilts (6.6, 6.12, trusty/6.12 kept for Virtualization/trusty Android.bp) -->
+  <remove-project name="kernel/prebuilts/6.1/arm64" />
+  <remove-project name="kernel/prebuilts/6.1/x86-64" />
+  <remove-project name="kernel/prebuilts/6.18/arm64" />
+  <remove-project name="kernel/prebuilts/6.18/x86-64" />
+  <remove-project name="kernel/prebuilts/mainline/arm64" />
+  <remove-project name="kernel/prebuilts/mainline/x86-64" />
+  <remove-project name="kernel/prebuilts/common-modules/trusty/6.6/arm64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.1/arm64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.1/x86-64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.6/arm64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.6/x86-64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.12/arm64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.12/x86-64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.18/arm64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/6.18/x86-64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/mainline/arm64" />
+  <remove-project name="kernel/prebuilts/common-modules/virtual-device/mainline/x86-64" />
+  <remove-project name="platform/prebuilts/qemu-kernel" />
 
 </manifest>
