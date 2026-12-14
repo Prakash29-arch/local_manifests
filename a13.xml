@@ -39,12 +39,6 @@
   <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="lineage-s5e3830" />
   <project name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" remote="lineage-s5e3830" />
 
-  <!-- IMS -->
-  <remove-project name="android_hardware_lineage_generic-ims" />
-  <project name="android_hardware_lineage_generic-ims" path="hardware/lineage/generic-ims" remote="lineage-s5e3830" />
-  <remove-project name="platform/packages/modules/ImsMedia" />
-  <project name="android_packages_modules_ImsMedia" path="packages/modules/ImsMedia" remote="lineage-s5e3830" />
-
   <!-- Camera, aperture with the samsung modes -->
   <remove-project name="LineageOS/android_packages_apps_Aperture" />
   <remove-project name="platform/packages/apps/Aperture" />
