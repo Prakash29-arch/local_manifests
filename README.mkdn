@@ -1,6 +1,6 @@
 # Device/Vendor/Kernel Manifest
 
-	git clone https://github.com/Prakash29-arch/local_manifests.git -b lineage-24.0 .repo/local_manifests
+	git clone https://github.com/Prakash29-arch/local_manifests.git -b lineage-24.0-a14 .repo/local_manifests
 
 # Usage
 
