@@ -11,8 +11,10 @@
   <remote  name="prakash29-arch"
            fetch="https://github.com/Prakash29-arch" />
 
-  
-<!-- Device -->
+  <remote  name="langsdorff"
+           fetch="https://github.com/langsdorff" />
+
+  <!-- Device -->
   <project name="android_device_samsung_s5e3830-common_mist" path="device/samsung/s5e3830-common" remote="prakash29-arch" revision="a13" clone-depth="1" />
   <project name="android_device_samsung_a13_mist" path="device/samsung/a13" remote="prakash29-arch" revision="main" clone-depth="1" />
 
@@ -42,7 +44,7 @@
   <remove-project name="LineageOS/android_packages_apps_Aperture" />
   <project name="clangsdorff/android_packages_apps_Aperture" path="packages/apps/Aperture" remote="github" revision="lineage-24.0-huawei" />
 
-  <!-- Unused AOSP kernel/qemu prebuilts (6.6, 6.12, trusty/6.12 kept for Virtualization/trusty Android.bp) -->
+  <!-- Unused AOSP kernel/qemu prebuts (6.6, 6.12, trusty/6.12 kept for Virtualization/trusty Android.bp) -->
   <remove-project name="kernel/prebuilts/6.1/arm64" />
   <remove-project name="kernel/prebuilts/6.1/x86-64" />
   <remove-project name="kernel/prebuilts/6.18/arm64" />
